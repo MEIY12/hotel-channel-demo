@@ -1,7 +1,6 @@
 'use client';
 
 import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
-import { useContentfulLiveUpdates } from '@contentful/live-preview/react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -25,8 +24,7 @@ export default function JabilBrandExperience({
   hotelData,
   layout = 'page',
 }: JabilBrandExperienceProps) {
-  const updatedData = useContentfulLiveUpdates(hotelData) as HotelPropertyEntry;
-  const fields = updatedData?.fields as HotelPropertyFields | undefined;
+  const fields = hotelData?.fields as HotelPropertyFields | undefined;
 
   if (!fields) {
     return null;
@@ -69,7 +67,7 @@ export default function JabilBrandExperience({
             className={`font-bold tracking-tight text-jabil-blue min-w-0 flex-1 truncate ${
               isMobile ? 'text-base' : 'text-2xl'
             }`}
-            data-contentful-entry-id={updatedData.sys.id}
+            data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="propertyName"
           >
             {fields.propertyName}
@@ -139,7 +137,7 @@ export default function JabilBrandExperience({
                       ? 'text-4xl lg:text-5xl max-w-4xl'
                       : 'text-4xl sm:text-5xl lg:text-6xl max-w-4xl'
               }`}
-              data-contentful-entry-id={updatedData.sys.id}
+              data-contentful-entry-id={hotelData.sys.id}
               data-contentful-field-id="heroHeadline"
             >
               {fields.heroHeadline}
@@ -167,7 +165,7 @@ export default function JabilBrandExperience({
             <p className={`mt-2 text-gray-600 font-medium ${isMobile ? 'text-sm' : 'text-xl'}`}>
               Welcome to{' '}
               <span
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="propertyName"
               >
                 {fields.propertyName}
@@ -179,7 +177,7 @@ export default function JabilBrandExperience({
               className={`text-gray-700 leading-relaxed ${
                 isMobile || isEmail ? 'text-sm' : 'text-lg sm:text-xl'
               }`}
-              data-contentful-entry-id={updatedData.sys.id}
+              data-contentful-entry-id={hotelData.sys.id}
               data-contentful-field-id="roomDescription"
             >
               {fields.roomDescription}
@@ -224,7 +222,7 @@ export default function JabilBrandExperience({
             </h2>
             <p
               className={`text-gray-600 leading-relaxed ${isMobile ? 'text-sm' : 'text-lg'}`}
-              data-contentful-entry-id={updatedData.sys.id}
+              data-contentful-entry-id={hotelData.sys.id}
               data-contentful-field-id="signatureExperience"
             >
               {fields.signatureExperience}
@@ -255,7 +253,7 @@ export default function JabilBrandExperience({
             </p>
             <h2
               className={`font-bold text-jabil-navy mb-4 ${isMobile ? 'text-xl' : 'text-3xl sm:text-4xl'}`}
-              data-contentful-entry-id={updatedData.sys.id}
+              data-contentful-entry-id={hotelData.sys.id}
               data-contentful-field-id="roomType"
             >
               {fields.roomType}
@@ -308,14 +306,14 @@ export default function JabilBrandExperience({
               </h2>
               <p
                 className={`text-gray-200 mb-3 ${isMobile ? 'text-sm' : 'text-lg'}`}
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="location"
               >
                 {fields.location}
               </p>
               <p
                 className={`text-gray-300 leading-relaxed ${isMobile ? 'text-sm' : ''}`}
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="neighborhoodVibe"
               >
                 {fields.neighborhoodVibe}

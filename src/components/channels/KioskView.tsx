@@ -1,7 +1,6 @@
 'use client';
 
 import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
-import { useContentfulLiveUpdates } from '@contentful/live-preview/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { contentfulImageUrl } from '@/lib/contentful-image';
@@ -35,8 +34,7 @@ function AmenityCheck({ children }: { children: string }) {
 }
 
 export default function KioskView({ hotelData }: KioskViewProps) {
-  const updatedData = useContentfulLiveUpdates(hotelData) as HotelPropertyEntry;
-  const fields = updatedData.fields as HotelPropertyFields;
+  const fields = hotelData.fields as HotelPropertyFields;
 
   const heroImageUrl = contentfulImageUrl(fields.heroImage?.fields?.file?.url, {
     width: 2560,
@@ -81,14 +79,14 @@ export default function KioskView({ hotelData }: KioskViewProps) {
               <p className="text-[11px] tracking-[0.35em] uppercase text-jabil-sky">Welcome to</p>
               <p
                 className="font-serif text-4xl lg:text-5xl font-semibold tracking-tight"
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="propertyName"
               >
                 {fields.propertyName}
               </p>
               <p
                 className="text-lg lg:text-xl italic leading-relaxed text-jabil-sky"
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="heroHeadline"
               >
                 {fields.heroHeadline}
@@ -99,14 +97,14 @@ export default function KioskView({ hotelData }: KioskViewProps) {
             <div className="space-y-5">
               <h2
                 className="text-xl lg:text-2xl font-semibold text-white"
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="roomType"
               >
                 {fields.roomType}
               </h2>
               <p
                 className="text-sm lg:text-base text-white/75 leading-relaxed lg:leading-loose"
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="roomDescription"
               >
                 {fields.roomDescription}
@@ -155,7 +153,7 @@ export default function KioskView({ hotelData }: KioskViewProps) {
             <h3 className="font-serif text-2xl text-white mb-5">Signature experience</h3>
             <p
               className="text-sm text-white/75 leading-relaxed"
-              data-contentful-entry-id={updatedData.sys.id}
+              data-contentful-entry-id={hotelData.sys.id}
               data-contentful-field-id="signatureExperience"
             >
               {fields.signatureExperience}
@@ -179,7 +177,7 @@ export default function KioskView({ hotelData }: KioskViewProps) {
             </div>
             <p
               className="text-sm text-white/60 leading-relaxed sm:flex-1"
-              data-contentful-entry-id={updatedData.sys.id}
+              data-contentful-entry-id={hotelData.sys.id}
               data-contentful-field-id="location"
             >
               {fields.location}

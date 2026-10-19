@@ -11,7 +11,7 @@ import MobileView from '@/components/channels/MobileView';
 import EmailView from '@/components/channels/EmailView';
 import KioskView from '@/components/channels/KioskView';
 import { ContentfulLivePreviewProvider, useContentfulLiveUpdates } from '@contentful/live-preview/react';
-import { initContentfulPreview } from '@/lib/contentful-preview';
+import { isContentfulPreviewEnabled } from '@/lib/contentful-preview';
 import { applyJabilContentCopy } from '@/lib/jabil-content-copy';
 
 function getEntryIdFromSearchParams(searchParams: URLSearchParams): string | undefined {
@@ -19,16 +19,13 @@ function getEntryIdFromSearchParams(searchParams: URLSearchParams): string | und
   return id || undefined;
 }
 
-function HotelChannels({
-  hotelData,
+function HotelChannelsInner({
+  entry,
   channel,
 }: {
-  hotelData: HotelPropertyEntry;
+  entry: HotelPropertyEntry;
   channel: ChannelType;
 }) {
-  const updatedHotelData = useContentfulLiveUpdates(hotelData);
-  const entry = applyJabilContentCopy(updatedHotelData ?? hotelData);
-
   const renderChannel = () => {
     const props = { hotelData: entry };
 
@@ -52,9 +49,7 @@ function HotelChannels({
     }
   };
 
-  const previewEnabled = process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW === 'true';
-
-  const main = (
+  return (
     <main className="min-h-screen">
       <ChannelSwitcher currentChannel={channel} entryId={entry.sys.id} />
       <div className={channel === 'mobile' ? '' : 'pt-14'}>
@@ -62,12 +57,47 @@ function HotelChannels({
       </div>
     </main>
   );
+}
 
-  if (!previewEnabled) {
-    return main;
+function HotelChannelsLiveInner({
+  hotelData,
+  channel,
+}: {
+  hotelData: HotelPropertyEntry;
+  channel: ChannelType;
+}) {
+  const updatedHotelData = useContentfulLiveUpdates(hotelData);
+  const entry = applyJabilContentCopy(updatedHotelData ?? hotelData);
+  return <HotelChannelsInner entry={entry} channel={channel} />;
+}
+
+function HotelChannelsWithPreview({
+  hotelData,
+  channel,
+}: {
+  hotelData: HotelPropertyEntry;
+  channel: ChannelType;
+}) {
+  return (
+    <ContentfulLivePreviewProvider locale="en-US">
+      <HotelChannelsLiveInner hotelData={hotelData} channel={channel} />
+    </ContentfulLivePreviewProvider>
+  );
+}
+
+function HotelChannels({
+  hotelData,
+  channel,
+}: {
+  hotelData: HotelPropertyEntry;
+  channel: ChannelType;
+}) {
+  if (!isContentfulPreviewEnabled()) {
+    const entry = applyJabilContentCopy(hotelData);
+    return <HotelChannelsInner entry={entry} channel={channel} />;
   }
 
-  return <ContentfulLivePreviewProvider locale="en-US">{main}</ContentfulLivePreviewProvider>;
+  return <HotelChannelsWithPreview hotelData={hotelData} channel={channel} />;
 }
 
 function HotelPageContent({
@@ -83,10 +113,6 @@ function HotelPageContent({
   const searchParams = useSearchParams();
   const channel = (searchParams.get('channel') || 'luxury') as ChannelType;
   const entryId = getEntryIdFromSearchParams(searchParams);
-
-  useEffect(() => {
-    initContentfulPreview();
-  }, []);
 
   useEffect(() => {
     if ((entryId || '') === (initialEntryId || '')) {

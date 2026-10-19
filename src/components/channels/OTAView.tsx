@@ -1,7 +1,6 @@
 'use client';
 
 import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
-import { useContentfulLiveUpdates } from '@contentful/live-preview/react';
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -45,8 +44,7 @@ const CARD_BLURBS = [
 ];
 
 export default function OTAView({ hotelData }: OTAViewProps) {
-  const updatedData = useContentfulLiveUpdates(hotelData) as HotelPropertyEntry;
-  const fields = updatedData.fields as HotelPropertyFields;
+  const fields = hotelData.fields as HotelPropertyFields;
   const [activeTab, setActiveTab] = useState(0);
 
   const imagePool = [
@@ -73,7 +71,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
           <div className="shrink-0">
             <p
               className="text-lg font-bold text-jabil-blue leading-none"
-              data-contentful-entry-id={updatedData.sys.id}
+              data-contentful-entry-id={hotelData.sys.id}
               data-contentful-field-id="propertyName"
             >
               {fields.propertyName}
@@ -114,7 +112,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
           </h1>
           <p
             className="text-jabil-sky text-sm sm:text-base mb-6 max-w-2xl mx-auto"
-            data-contentful-entry-id={updatedData.sys.id}
+            data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="heroHeadline"
           >
             {fields.heroHeadline}
@@ -220,14 +218,14 @@ export default function OTAView({ hotelData }: OTAViewProps) {
               <h2 className="text-2xl font-bold text-jabil-navy mb-4">Employee Center</h2>
               <p
                 className="text-gray-700 leading-relaxed mb-4"
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="roomDescription"
               >
                 {fields.roomDescription}
               </p>
               <p
                 className="text-gray-600 leading-relaxed"
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="neighborhoodVibe"
               >
                 {fields.neighborhoodVibe}
@@ -241,7 +239,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
                 <h2 className="text-xl font-bold text-jabil-blue mb-3">Featured team</h2>
                 <p
                   className="text-2xl font-semibold text-jabil-navy mb-2"
-                  data-contentful-entry-id={updatedData.sys.id}
+                  data-contentful-entry-id={hotelData.sys.id}
                   data-contentful-field-id="roomType"
                 >
                   {fields.roomType}
@@ -252,7 +250,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
                 <h2 className="text-xl font-bold text-jabil-sky mb-3">Global footprint</h2>
                 <p
                   className="text-gray-200 mb-3"
-                  data-contentful-entry-id={updatedData.sys.id}
+                  data-contentful-entry-id={hotelData.sys.id}
                   data-contentful-field-id="location"
                 >
                   {fields.location}
@@ -267,7 +265,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
               <h2 className="text-2xl font-bold text-jabil-navy mb-4">Company & News</h2>
               <p
                 className="text-lg font-medium text-jabil-blue mb-3"
-                data-contentful-entry-id={updatedData.sys.id}
+                data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="heroHeadline"
               >
                 {fields.heroHeadline}

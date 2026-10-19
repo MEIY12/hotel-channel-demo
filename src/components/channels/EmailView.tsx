@@ -1,7 +1,6 @@
 'use client';
 
 import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
-import { useContentfulLiveUpdates } from '@contentful/live-preview/react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -18,8 +17,7 @@ const SOCIAL_LINKS = [
 ];
 
 export default function EmailView({ hotelData }: EmailViewProps) {
-  const updatedData = useContentfulLiveUpdates(hotelData) as HotelPropertyEntry;
-  const fields = updatedData.fields as HotelPropertyFields;
+  const fields = hotelData.fields as HotelPropertyFields;
 
   const heroImageUrl = fields.heroImage?.fields?.file?.url
     ? `https:${fields.heroImage.fields.file.url}?w=600&h=360&fit=fill`
@@ -34,7 +32,7 @@ export default function EmailView({ hotelData }: EmailViewProps) {
         <div className="pt-10 pb-6 flex justify-center">
           <div
             className="w-[88px] h-[88px] border border-gray-200 bg-white flex flex-col items-center justify-center text-center px-2"
-            data-contentful-entry-id={updatedData.sys.id}
+            data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="propertyName"
           >
             <span className="text-[10px] font-bold tracking-widest text-jabil-navy uppercase leading-tight">
@@ -47,7 +45,7 @@ export default function EmailView({ hotelData }: EmailViewProps) {
         <div className="px-8 sm:px-12 text-center">
           <h1
             className="font-playfair text-[22px] sm:text-[26px] font-bold text-gray-900 leading-snug mb-5"
-            data-contentful-entry-id={updatedData.sys.id}
+            data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="heroHeadline"
           >
             {fields.heroHeadline}
@@ -55,7 +53,7 @@ export default function EmailView({ hotelData }: EmailViewProps) {
 
           <p
             className="font-playfair text-[15px] text-gray-700 leading-relaxed mb-8"
-            data-contentful-entry-id={updatedData.sys.id}
+            data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="roomDescription"
           >
             {fields.roomDescription}
@@ -90,7 +88,7 @@ export default function EmailView({ hotelData }: EmailViewProps) {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block bg-[#1e2a3b] hover:bg-jabil-navy text-white text-sm font-medium px-10 py-3.5 min-w-[200px] text-center transition-colors"
-            data-contentful-entry-id={updatedData.sys.id}
+            data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="roomType"
           >
             {fields.roomType || 'Learn more'}
@@ -117,7 +115,7 @@ export default function EmailView({ hotelData }: EmailViewProps) {
         <div className="px-8 sm:px-12 pb-10 text-center border-t border-gray-100 pt-8">
           <p className="font-playfair italic text-sm text-gray-600 mb-4">
             Copyright © {year}{' '}
-            <span data-contentful-entry-id={updatedData.sys.id} data-contentful-field-id="propertyName">
+            <span data-contentful-entry-id={hotelData.sys.id} data-contentful-field-id="propertyName">
               {fields.propertyName}
             </span>
             , All rights reserved.
@@ -132,7 +130,7 @@ export default function EmailView({ hotelData }: EmailViewProps) {
           {fields.location && (
             <p
               className="text-xs text-gray-400 mt-4"
-              data-contentful-entry-id={updatedData.sys.id}
+              data-contentful-entry-id={hotelData.sys.id}
               data-contentful-field-id="location"
             >
               {fields.location}
