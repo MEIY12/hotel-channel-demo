@@ -12,7 +12,7 @@ import EmailView from '@/components/channels/EmailView';
 import KioskView from '@/components/channels/KioskView';
 import { ContentfulLivePreviewProvider, useContentfulLiveUpdates } from '@contentful/live-preview/react';
 import { isContentfulPreviewEnabled } from '@/lib/contentful-preview';
-import { applyJabilContentCopy } from '@/lib/jabil-content-copy';
+import { resolveHotelPropertyEntry } from '@/lib/jabil-content-copy';
 
 function getEntryIdFromSearchParams(searchParams: URLSearchParams): string | undefined {
   const id = searchParams.get('id')?.trim() || searchParams.get('entry')?.trim();
@@ -67,7 +67,7 @@ function HotelChannelsLiveInner({
   channel: ChannelType;
 }) {
   const updatedHotelData = useContentfulLiveUpdates(hotelData);
-  const entry = applyJabilContentCopy(updatedHotelData ?? hotelData);
+  const entry = resolveHotelPropertyEntry(updatedHotelData ?? hotelData);
   return <HotelChannelsInner entry={entry} channel={channel} />;
 }
 
@@ -93,7 +93,7 @@ function HotelChannels({
   channel: ChannelType;
 }) {
   if (!isContentfulPreviewEnabled()) {
-    const entry = applyJabilContentCopy(hotelData);
+    const entry = resolveHotelPropertyEntry(hotelData);
     return <HotelChannelsInner entry={entry} channel={channel} />;
   }
 

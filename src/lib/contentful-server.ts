@@ -1,5 +1,5 @@
 import { createClient, type Entry, type EntrySkeletonType } from 'contentful';
-import { applyJabilContentCopy } from '@/lib/jabil-content-copy';
+import { resolveHotelPropertyEntry } from '@/lib/jabil-content-copy';
 import type { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
 
 interface HotelPropertySkeleton extends EntrySkeletonType {
@@ -8,7 +8,7 @@ interface HotelPropertySkeleton extends EntrySkeletonType {
 }
 
 function toHotelPropertyEntry(entry: Entry<HotelPropertySkeleton>): HotelPropertyEntry {
-  return applyJabilContentCopy(entry as unknown as HotelPropertyEntry);
+  return resolveHotelPropertyEntry(entry as unknown as HotelPropertyEntry);
 }
 
 const isPreview = process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW === 'true';

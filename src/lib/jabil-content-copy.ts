@@ -44,3 +44,11 @@ export function applyJabilContentCopy(entry: HotelPropertyEntry): HotelPropertyE
     },
   };
 }
+
+/** Use real CMS fields in preview/live editing; canonical copy only for published delivery demo. */
+export function resolveHotelPropertyEntry(entry: HotelPropertyEntry): HotelPropertyEntry {
+  if (process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW === 'true') {
+    return entry;
+  }
+  return applyJabilContentCopy(entry);
+}
