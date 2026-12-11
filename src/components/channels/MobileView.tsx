@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import LuxuryView from '@/components/channels/LuxuryView';
+import { SetfPresentationProvider } from '@/components/setf/SetfPresentationContext';
 import { HotelPropertyEntry } from '@/types/contentful';
 
 /** Corporate brand artboard (matches SetfCorporateHome max width). */
@@ -50,7 +51,9 @@ export default function MobileView({ hotelData }: MobileViewProps) {
           transform: `scale(${scale})`,
         }}
       >
-        <LuxuryView hotelData={hotelData} />
+        <SetfPresentationProvider offerImageMode="fit">
+          <LuxuryView hotelData={hotelData} />
+        </SetfPresentationProvider>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
 import Image from 'next/image';
 import Link from 'next/link';
 import SetfDrivenHeadline from '@/components/setf/SetfDrivenHeadline';
+import { useSetfPresentation } from '@/components/setf/SetfPresentationContext';
 
 const PRIMARY_NAV = ['Account services', 'Offers & programs', 'Tools & resources'];
 
@@ -40,6 +41,9 @@ export default function SetfCorporateHome({
 }: SetfCorporateHomeProps) {
   const fields = hotelData.fields as HotelPropertyFields;
   const entryId = hotelData.sys.id;
+  const { offerImageMode } = useSetfPresentation();
+  const fitOfferImages = offerImageMode === 'fit';
+  const offerImages = fields.roomImages?.slice(0, 3) ?? [];
 
   const heroImageUrl = fields.heroImage?.fields?.file?.url
     ? `https:${fields.heroImage.fields.file.url}?w=1920&h=1200&fit=fill`
@@ -230,6 +234,85 @@ export default function SetfCorporateHome({
           </div>
         </div>
       </section>
+
+      {fitOfferImages && offerImages.length > 0 && (
+        <section className={`py-10 lg:py-14 ${fitOfferImages ? 'bg-[#f5f5f5]' : 'bg-white border-t border-[#e8e8e8]'}`}>
+          <div className="max-w-[1200px] mx-auto px-4 lg:px-6">
+            <h2 className="text-xl font-bold text-[#222] mb-4 lg:mb-8">
+              {fitOfferImages ? 'Offers & resources' : 'Offers & programs'}
+            </h2>
+            <div className={`grid gap-4 ${fitOfferImages ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-3 lg:gap-6'}`}>
+              {DISCOVER_CARDS.map((card, index) => {
+                const assetUrl = offerImages[index]?.fields?.file?.url;
+                if (!assetUrl) return null;
+
+                const heading =
+                  'headingKey' in card
+                    ? String(fields[card.headingKey] || card.fallbackHeading)
+                    : card.heading;
+                const body = fields[card.bodyKey] || card.fallbackTeaser;
+                const teaser = 'headingKey' in card && index === 0 ? card.fallbackTeaser : body;
+                const displayBody = index === 0 ? teaser : body;
+                const headingField = 'headingKey' in card ? card.headingKey : undefined;
+                const imageBase = `https:${assetUrl}`;
+
+                return (
+                  <Link
+                    key={`offer-${heading}-${index}`}
+                    href="https://www.setf.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block bg-white rounded-lg overflow-hidden border border-[#e8e8e8] shadow-sm hover:shadow-md transition-shadow"
+                  >
+                    {fitOfferImages ? (
+                      <div className="bg-neutral-100 px-2 py-2">
+                        <Image
+                          src={`${imageBase}?w=900&fit=scale`}
+                          alt=""
+                          width={900}
+                          height={506}
+                          className="w-full h-auto max-h-[176px] object-contain mx-auto"
+                          sizes="400px"
+                        />
+                      </div>
+                    ) : (
+                      <div className="relative aspect-[16/10] bg-neutral-100">
+                        <Image
+                          src={`${imageBase}?w=720&h=450&fit=fill&f=faces`}
+                          alt=""
+                          fill
+                          className="object-cover object-center"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      </div>
+                    )}
+                    <div className="p-4 lg:p-5">
+                      <h3
+                        className="text-base font-bold text-setf-red mb-2 leading-snug"
+                        {...(headingField
+                          ? {
+                              'data-contentful-entry-id': entryId,
+                              'data-contentful-field-id': headingField,
+                            }
+                          : {})}
+                      >
+                        {heading}
+                      </h3>
+                      <p
+                        className="text-sm text-[#555] leading-relaxed"
+                        data-contentful-entry-id={entryId}
+                        data-contentful-field-id={card.bodyKey}
+                      >
+                        {displayBody}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="bg-[#f4f4f4] border-t border-[#e5e5e5] py-10">
         <div className="max-w-[1200px] mx-auto px-4 lg:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

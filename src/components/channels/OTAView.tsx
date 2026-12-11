@@ -103,7 +103,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
   const getCardImageUrl = (index: number) => {
     const asset = cardImages[index];
     const path = asset?.fields?.file?.url;
-    return path ? `https:${path}?w=720&h=480&fit=fill` : null;
+    return path ? `https:${path}` : null;
   };
 
   return (
@@ -190,11 +190,29 @@ export default function OTAView({ hotelData }: OTAViewProps) {
                     key={`${title}-${index}`}
                     className="bg-white rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col"
                   >
-                    <div className="relative h-52 sm:h-56 bg-gray-100">
+                    <div className="bg-gray-100">
                       {img ? (
-                        <Image src={img} alt="" fill className="object-cover object-center" sizes="(max-width: 768px) 100vw, 33vw" />
+                        <>
+                          <Image
+                            src={`${img}?w=800&fit=scale`}
+                            alt=""
+                            width={800}
+                            height={450}
+                            className="w-full h-auto max-h-48 object-contain mx-auto md:hidden"
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                          />
+                          <div className="relative hidden md:block h-52 sm:h-56">
+                            <Image
+                              src={`${img}?w=720&h=432&fit=fill`}
+                              alt=""
+                              fill
+                              className="object-cover object-center"
+                              sizes="33vw"
+                            />
+                          </div>
+                        </>
                       ) : (
-                        <div className="absolute inset-0 bg-gradient-to-br from-setf-red/20 to-gray-300" />
+                        <div className="h-40 md:h-52 bg-gradient-to-br from-setf-red/20 to-gray-300" />
                       )}
                     </div>
                     <div className="p-6 flex-1 flex flex-col">
