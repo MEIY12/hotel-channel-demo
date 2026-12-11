@@ -113,9 +113,9 @@ export default function SetfCorporateHome({
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/15 to-transparent" />
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-6 min-h-[680px] sm:min-h-[720px] lg:min-h-[760px]">
-          <div className="pt-24 sm:pt-32 pb-[420px] sm:pb-[440px] lg:pb-0 lg:absolute lg:left-4 lg:right-4 lg:top-[50%] grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-10 items-start">
-            <div className="text-white max-w-xl lg:pr-4">
-              <SetfDrivenHeadline size="lg" onDark className="mb-4" />
+          <div className="pt-8 sm:pt-10 pb-[420px] sm:pb-[440px] lg:pb-0 lg:pt-0 lg:absolute lg:left-4 lg:right-4 lg:top-[50%] grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-10 items-start">
+            <div className="text-white max-w-xl">
+              <SetfDrivenHeadline size="lg" onDark className="mb-3" />
               <p
                 className="text-base sm:text-lg leading-relaxed text-white/95 drop-shadow-sm"
                 data-contentful-entry-id={entryId}
