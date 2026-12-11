@@ -1,21 +1,56 @@
 'use client';
 
-import SetfCorporateHome from '@/components/setf/SetfCorporateHome';
+import { useEffect, useRef, useState } from 'react';
+import LuxuryView from '@/components/channels/LuxuryView';
 import { HotelPropertyEntry } from '@/types/contentful';
 
-/** Phone screen (~393px) ≈ 1200px corporate layout × scale */
+/** Corporate brand artboard (matches SetfCorporateHome max width). */
 const CORPORATE_ARTBOARD_WIDTH = 1200;
-const PHONE_SCALE = 0.328;
 
 interface MobileViewProps {
   hotelData: HotelPropertyEntry;
 }
 
 export default function MobileView({ hotelData }: MobileViewProps) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.328);
+  const [scaledHeight, setScaledHeight] = useState(0);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const content = contentRef.current;
+    if (!viewport || !content) return;
+
+    const sync = () => {
+      const width = viewport.clientWidth;
+      const nextScale = width > 0 ? width / CORPORATE_ARTBOARD_WIDTH : 0.328;
+      setScale(nextScale);
+      setScaledHeight(content.offsetHeight * nextScale);
+    };
+
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(viewport);
+    ro.observe(content);
+    return () => ro.disconnect();
+  }, [hotelData]);
+
   return (
-    <div className="-mx-5 shrink-0" style={{ width: CORPORATE_ARTBOARD_WIDTH * PHONE_SCALE }}>
-      <div style={{ width: CORPORATE_ARTBOARD_WIDTH, zoom: PHONE_SCALE }}>
-        <SetfCorporateHome hotelData={hotelData} stickyTopClass="top-0" />
+    <div
+      ref={viewportRef}
+      className="-mx-5 w-[calc(100%+2.5rem)] shrink-0 overflow-hidden"
+      style={{ height: scaledHeight || undefined }}
+    >
+      <div
+        ref={contentRef}
+        className="origin-top-left"
+        style={{
+          width: CORPORATE_ARTBOARD_WIDTH,
+          transform: `scale(${scale})`,
+        }}
+      >
+        <LuxuryView hotelData={hotelData} />
       </div>
     </div>
   );
