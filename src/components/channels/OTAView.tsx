@@ -93,12 +93,12 @@ export default function OTAView({ hotelData }: OTAViewProps) {
     fields.signatureExperience,
   ];
 
-  const imagePool = [fields.heroImage, ...(fields.roomImages || [])].filter(Boolean);
+  const cardImages = fields.roomImages || [];
 
-  const getImageUrl = (index: number) => {
-    const asset = imagePool[index % imagePool.length];
+  const getCardImageUrl = (index: number) => {
+    const asset = cardImages[index];
     const path = asset?.fields?.file?.url;
-    return path ? `https:${path}?w=640&h=400&fit=fill` : null;
+    return path ? `https:${path}?w=720&h=480&fit=fill` : null;
   };
 
   return (
@@ -181,7 +181,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
           {activeTab === 0 ? (
             <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
               {cardTitles.map((title, index) => {
-                const img = getImageUrl(index);
+                const img = getCardImageUrl(index);
                 const body = cardBodies[index] || cardBodies[0];
                 const fieldId =
                   index === 0 ? 'roomDescription' : index === 1 ? 'neighborhoodVibe' : 'signatureExperience';
@@ -191,9 +191,9 @@ export default function OTAView({ hotelData }: OTAViewProps) {
                     key={`${title}-${index}`}
                     className="bg-white rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col"
                   >
-                    <div className="relative h-44 sm:h-48 bg-gray-200">
+                    <div className="relative h-52 sm:h-56 bg-gray-100">
                       {img ? (
-                        <Image src={img} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+                        <Image src={img} alt="" fill className="object-cover object-center" sizes="(max-width: 768px) 100vw, 33vw" />
                       ) : (
                         <div className="absolute inset-0 bg-gradient-to-br from-setf-red/20 to-gray-300" />
                       )}

@@ -4,6 +4,8 @@ This app is tied to the Contentful space **SETF Omnichannel** (`efbak8cbxpwu`). 
 
 Default brand entry: **`HIEwPR99qlEPlqCotuTNR`** (`hotelProperty`, `propertyName`: Southeast Toyota Finance).
 
+Portal card imagery is synced from the **SETF Support Portal** space (`o4fd3vibsbrz`) — Toyotathon, holiday sales, and lease articles — into `efbak8cbxpwu` so the customer portal matches the support demo.
+
 ## Required environment variables
 
 Set these in the Vercel project → **Settings → Environment Variables** (Production, Preview, Development):
