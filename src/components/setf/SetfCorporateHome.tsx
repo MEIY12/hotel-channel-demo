@@ -112,10 +112,10 @@ export default function SetfCorporateHome({
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/15 to-transparent" />
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-6 min-h-[680px] sm:min-h-[720px] lg:min-h-[760px]">
-          <div className="pt-8 sm:pt-10 pb-[420px] sm:pb-[440px] lg:pb-0 lg:pt-0 lg:absolute lg:left-4 lg:right-4 lg:top-[50%] grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-10 items-start">
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-6 flex flex-col min-h-[680px] sm:min-h-[720px] lg:min-h-[760px]">
+          <div className="flex-1 grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-10 pt-8 lg:pt-10 items-start">
             <div className="text-white max-w-xl">
-              <SetfDrivenHeadline size="lg" onDark className="mb-3" />
+              <SetfDrivenHeadline size="lg" onDark className="mb-4" />
               <p
                 className="text-base sm:text-lg leading-relaxed text-white/95 drop-shadow-sm"
                 data-contentful-entry-id={entryId}
@@ -125,7 +125,7 @@ export default function SetfCorporateHome({
               </p>
             </div>
 
-            <div className="bg-white/92 backdrop-blur-sm rounded-sm shadow-[0_12px_40px_rgba(0,0,0,0.2)] p-6 lg:p-7 border border-white/60">
+            <div className="bg-white/92 backdrop-blur-sm rounded-sm shadow-[0_12px_40px_rgba(0,0,0,0.2)] p-6 lg:p-7 border border-white/60 lg:mt-4">
               <h2 className="text-lg font-bold text-[#222] mb-5">Log in to your account</h2>
               <div className="space-y-4">
                 <div>
@@ -160,7 +160,7 @@ export default function SetfCorporateHome({
             </div>
           </div>
 
-          <div className="absolute bottom-0 left-4 right-4 lg:left-6 lg:right-6 pb-8 lg:pb-10 pt-6 border-t border-white/20">
+          <div className="mt-auto pb-8 lg:pb-10 pt-6 border-t border-white/20">
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-5">
               More to discover at Southeast Toyota Finance
             </h2>
