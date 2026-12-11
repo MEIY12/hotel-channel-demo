@@ -7,13 +7,26 @@ import SetfDrivenHeadline from '@/components/setf/SetfDrivenHeadline';
 
 const PRIMARY_NAV = ['Account services', 'Offers & programs', 'Tools & resources'];
 
-const HOMEPAGE_CARDS: Array<
-  | { headingKey: 'roomType'; bodyKey: 'roomDescription'; fallbackHeading: string }
-  | { heading: string; bodyKey: 'neighborhoodVibe' | 'signatureExperience' }
+const DISCOVER_CARDS: Array<
+  | { headingKey: 'roomType'; bodyKey: 'roomDescription'; fallbackHeading: string; fallbackTeaser: string }
+  | { heading: string; bodyKey: 'neighborhoodVibe' | 'signatureExperience'; fallbackTeaser: string }
 > = [
-  { headingKey: 'roomType', bodyKey: 'roomDescription', fallbackHeading: 'Toyotathon is On!' },
-  { heading: 'Lease or buy?', bodyKey: 'neighborhoodVibe' },
-  { heading: 'Our way to show appreciation', bodyKey: 'signatureExperience' },
+  {
+    headingKey: 'roomType',
+    bodyKey: 'roomDescription',
+    fallbackHeading: 'Toyotathon is On!',
+    fallbackTeaser: 'Event ends Jan 4',
+  },
+  {
+    heading: 'Lease or buy?',
+    bodyKey: 'neighborhoodVibe',
+    fallbackTeaser: 'Review a side-by-side comparison between both options so you can make a smart choice.',
+  },
+  {
+    heading: 'Our way to show appreciation',
+    bodyKey: 'signatureExperience',
+    fallbackTeaser: 'Military Members may receive a $500 Rebate.',
+  },
 ];
 
 interface SetfCorporateHomeProps {
@@ -29,13 +42,8 @@ export default function SetfCorporateHome({
   const entryId = hotelData.sys.id;
 
   const heroImageUrl = fields.heroImage?.fields?.file?.url
-    ? `https:${fields.heroImage.fields.file.url}?w=1920&h=1100&fit=fill`
+    ? `https:${fields.heroImage.fields.file.url}?w=1920&h=1200&fit=fill`
     : null;
-
-  const cardImages =
-    fields.roomImages
-      ?.map((a) => (a?.fields?.file?.url ? `https:${a.fields.file.url}?w=950&h=900&fit=fill` : null))
-      .filter(Boolean) as string[] | undefined;
 
   return (
     <div className="font-inter bg-white text-[#222] min-h-full">
@@ -82,23 +90,30 @@ export default function SetfCorporateHome({
         </div>
       </header>
 
-      <section className="relative bg-[#f4f4f4]">
-        <div className="relative w-full aspect-[1440/560] max-h-[560px] min-h-[320px]">
-          {heroImageUrl ? (
-            <Image src={heroImageUrl} alt="" fill className="object-cover object-center" priority sizes="100vw" />
-          ) : (
-            <div className="absolute inset-0 bg-neutral-300" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/25 to-transparent" />
-        </div>
+      {/* Single hero band: masthead + login + discover cards (setf.com homepage-masthead) */}
+      <section className="relative bg-[#1a1a1a] min-h-[680px] sm:min-h-[720px] lg:min-h-[760px]">
+        {heroImageUrl ? (
+          <Image
+            src={heroImageUrl}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_18%] sm:object-[50%_15%] lg:object-[55%_12%]"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-neutral-600" />
+        )}
 
-        <div className="max-w-[1200px] mx-auto px-4 lg:px-6 -mt-24 sm:-mt-32 lg:-mt-40 relative z-10 pb-10">
-          <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
-            <div className="pt-4 lg:pt-8 text-white lg:text-[#222]">
-              <SetfDrivenHeadline size="lg" className="mb-4 text-white lg:text-[#222]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/15 to-transparent" />
+
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-6 flex flex-col min-h-[680px] sm:min-h-[720px] lg:min-h-[760px]">
+          <div className="flex-1 grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-10 pt-8 lg:pt-10 items-start">
+            <div className="text-white max-w-xl pt-2 lg:pt-6">
+              <SetfDrivenHeadline size="lg" onDark className="mb-4" />
               <p
-                className="text-base sm:text-lg leading-relaxed max-w-xl text-white/95 lg:text-[#444]"
+                className="text-base sm:text-lg leading-relaxed text-white/95 drop-shadow-sm"
                 data-contentful-entry-id={entryId}
                 data-contentful-field-id="heroHeadline"
               >
@@ -106,75 +121,67 @@ export default function SetfCorporateHome({
               </p>
             </div>
 
-            <div className="bg-white rounded-sm shadow-[0_8px_32px_rgba(0,0,0,0.12)] p-6 lg:p-7 border border-[#e5e5e5]">
+            <div className="bg-white/92 backdrop-blur-sm rounded-sm shadow-[0_12px_40px_rgba(0,0,0,0.2)] p-6 lg:p-7 border border-white/60 lg:mt-4">
               <h2 className="text-lg font-bold text-[#222] mb-5">Log in to your account</h2>
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#666] mb-1">Username</label>
-                  <div className="h-11 border border-[#ccc] rounded-sm bg-[#fafafa]" />
+                  <div className="h-11 border border-[#ccc] rounded-sm bg-white" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-[#666] mb-1">Password</label>
-                  <div className="h-11 border border-[#ccc] rounded-sm bg-[#fafafa]" />
+                  <div className="h-11 border border-[#ccc] rounded-sm bg-white flex items-center justify-end pr-3">
+                    <span className="text-[#999] text-sm" aria-hidden>
+                      👁
+                    </span>
+                  </div>
                 </div>
                 <button
                   type="button"
-                  className="w-full h-12 bg-setf-red hover:bg-setf-red-dark text-white font-bold text-sm tracking-wide uppercase transition-colors"
+                  className="w-full h-12 bg-setf-red hover:bg-setf-red-dark text-white font-bold text-sm tracking-wide transition-colors flex items-center justify-center gap-2"
                 >
-                  Sign in
+                  Log In <span aria-hidden>→</span>
                 </button>
               </div>
               <p className="mt-4 text-xs text-center">
                 <Link
                   href="https://www.setf.com/"
-                  className="text-setf-red font-semibold underline"
+                  className="text-[#222] font-semibold underline underline-offset-2"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Register for online access
+                  Register for an Account
                 </Link>
               </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="bg-[#1a1a1a] text-white py-12 lg:py-16">
-        <div className="max-w-[1200px] mx-auto px-4 lg:px-6">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-8">Explore offers &amp; tools</h2>
-          <div className="grid md:grid-cols-3 gap-5">
-            {HOMEPAGE_CARDS.map((card, index) => {
-              const heading =
-                'headingKey' in card
-                  ? String(fields[card.headingKey] || card.fallbackHeading)
-                  : card.heading;
-              const body = fields[card.bodyKey];
-              const img = cardImages?.[index];
-              const headingField = 'headingKey' in card ? card.headingKey : undefined;
+          <div className="mt-auto pb-8 lg:pb-10 pt-6 border-t border-white/20">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-5">
+              More to discover at Southeast Toyota Finance
+            </h2>
+            <div className="grid md:grid-cols-3 gap-4">
+              {DISCOVER_CARDS.map((card, index) => {
+                const heading =
+                  'headingKey' in card
+                    ? String(fields[card.headingKey] || card.fallbackHeading)
+                    : card.heading;
+                const body = fields[card.bodyKey] || card.fallbackTeaser;
+                const teaser =
+                  'headingKey' in card && index === 0 ? card.fallbackTeaser : body;
+                const displayBody = index === 0 ? teaser : body;
+                const headingField = 'headingKey' in card ? card.headingKey : undefined;
 
-              return (
-                <Link
-                  key={`${heading}-${index}`}
-                  href="https://www.setf.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col bg-[#262626] rounded overflow-hidden hover:ring-2 hover:ring-setf-red/80 transition-shadow"
-                >
-                  <div className="relative h-44 sm:h-48 bg-[#333]">
-                    {img ? (
-                      <Image
-                        src={img}
-                        alt=""
-                        fill
-                        className="object-cover opacity-90 group-hover:opacity-100 transition-opacity"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                      />
-                    ) : null}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col">
+                return (
+                  <Link
+                    key={`${heading}-${index}`}
+                    href="https://www.setf.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-white/30 bg-white/10 backdrop-blur-md p-5 text-white hover:bg-white/15 transition-colors min-h-[120px] flex flex-col"
+                  >
                     <h3
-                      className="text-lg font-bold text-white mb-2"
+                      className="text-base sm:text-lg font-bold mb-2"
                       {...(headingField
                         ? {
                             'data-contentful-entry-id': entryId,
@@ -185,19 +192,16 @@ export default function SetfCorporateHome({
                       {heading}
                     </h3>
                     <p
-                      className="text-sm text-white/75 leading-relaxed flex-1"
+                      className="text-sm text-white/85 leading-relaxed flex-1"
                       data-contentful-entry-id={entryId}
                       data-contentful-field-id={card.bodyKey}
                     >
-                      {body}
+                      {displayBody}
                     </p>
-                    <span className="mt-4 text-setf-red text-sm font-semibold inline-flex items-center gap-1">
-                      Learn more <span aria-hidden>→</span>
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
