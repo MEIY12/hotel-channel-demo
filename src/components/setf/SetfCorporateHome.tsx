@@ -110,7 +110,7 @@ export default function SetfCorporateHome({
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-6 flex flex-col min-h-[680px] sm:min-h-[720px] lg:min-h-[760px]">
           <div className="flex-1 grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-10 pt-8 lg:pt-10 items-start">
-            <div className="text-white max-w-xl pt-2 lg:pt-6">
+            <div className="text-white max-w-xl pt-14 sm:pt-20 lg:pt-[7.5rem]">
               <SetfDrivenHeadline size="lg" onDark className="mb-4" />
               <p
                 className="text-base sm:text-lg leading-relaxed text-white/95 drop-shadow-sm"
