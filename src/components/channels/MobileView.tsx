@@ -1,6 +1,6 @@
 'use client';
 
-import JabilBrandExperience from '@/components/jabil/JabilBrandExperience';
+import SetfMobileApp from '@/components/setf/SetfMobileApp';
 import { HotelPropertyEntry } from '@/types/contentful';
 
 interface MobileViewProps {
@@ -8,5 +8,5 @@ interface MobileViewProps {
 }
 
 export default function MobileView({ hotelData }: MobileViewProps) {
-  return <JabilBrandExperience hotelData={hotelData} layout="mobile" />;
+  return <SetfMobileApp hotelData={hotelData} />;
 }
