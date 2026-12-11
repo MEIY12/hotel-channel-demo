@@ -43,6 +43,7 @@ const config: Config = {
           gray: '#4A4A4A',
           light: '#F4F4F4',
           border: '#E5E5E5',
+          accent: '#F5A12B',
         },
       },
     },

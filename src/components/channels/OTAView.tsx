@@ -16,6 +16,15 @@ const TABS = [
   'Lease-end',
 ];
 
+const PORTAL_WELCOME =
+  'Welcome back, Lana. Search articles, browse topics, or jump to common tasks for your Southeast Toyota Finance account.';
+
+const PORTAL_CARD_BODIES = [
+  'Toyotathon and year-end financing from Southeast Toyota Finance — how to compare lease and loan offers before you visit the dealer.',
+  'How holiday Toyota events combine incentives, dealer discounts, and SETF financing — and what to review before you commit.',
+  'Mileage, wear-and-use, disposition fees, and buyouts explained — so you can choose the right path before your lease ends.',
+];
+
 const QUICK_LINKS = [
   { label: 'Payments', icon: 'card' },
   { label: 'Register', icon: 'register' },
@@ -87,11 +96,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
     'Understanding Your Lease Options',
   ];
 
-  const cardBodies = [
-    fields.roomDescription,
-    fields.neighborhoodVibe,
-    fields.signatureExperience,
-  ];
+  const cardBodies = PORTAL_CARD_BODIES;
 
   const cardImages = fields.roomImages || [];
 
@@ -114,13 +119,7 @@ export default function OTAView({ hotelData }: OTAViewProps) {
           <h1 className="text-3xl sm:text-[2.35rem] font-bold tracking-tight mb-5">
             Help &amp; support center
           </h1>
-          <p
-            className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl mx-auto mb-8"
-            data-contentful-entry-id={hotelData.sys.id}
-            data-contentful-field-id="heroHeadline"
-          >
-            {fields.heroHeadline}
-          </p>
+          <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl mx-auto mb-8">{PORTAL_WELCOME}</p>
 
           <div className="max-w-xl mx-auto mb-10">
             <label className="sr-only" htmlFor="setf-support-search">
