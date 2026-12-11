@@ -101,6 +101,10 @@ export default function OTAView({ hotelData }: OTAViewProps) {
   const cardImages = fields.roomImages || [];
 
   const getCardImageUrl = (index: number) => {
+    if (index === 0) {
+      const heroPath = fields.heroImage?.fields?.file?.url;
+      if (heroPath) return `https:${heroPath}`;
+    }
     const asset = cardImages[index];
     const path = asset?.fields?.file?.url;
     return path ? `https:${path}` : null;

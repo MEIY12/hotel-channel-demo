@@ -129,6 +129,16 @@ export default function SetfMobileApp({ hotelData }: SetfMobileAppProps) {
   const [activeOffer, setActiveOffer] = useState(0);
   const offerScrollRef = useRef<HTMLDivElement>(null);
 
+  const heroAssetUrl = fields.heroImage?.fields?.file?.url
+    ? `https:${fields.heroImage.fields.file.url}`
+    : null;
+
+  const getOfferImageUrl = (index: number) => {
+    if (index === 0 && heroAssetUrl) return heroAssetUrl;
+    const path = offerImages[index]?.fields?.file?.url;
+    return path ? `https:${path}` : null;
+  };
+
   const onOffersScroll = useCallback(() => {
     const el = offerScrollRef.current;
     if (!el || offerImages.length === 0) return;
@@ -152,14 +162,21 @@ export default function SetfMobileApp({ hotelData }: SetfMobileAppProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/50" />
 
         <div className="relative z-10 flex items-center justify-between gap-2 px-4 pt-1 pb-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/setf/setf-logo-on-dark.svg"
-            alt="Southeast Toyota Finance"
-            width={546}
-            height={122}
-            className="h-[30px] w-auto max-w-[min(168px,46vw)] object-contain object-left"
-          />
+          <div className="flex items-center gap-2.5 min-w-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/setf/setf-toyota-mark.svg"
+              alt=""
+              width={32}
+              height={32}
+              className="h-8 w-8 shrink-0"
+            />
+            <p className="text-white font-bold text-[11px] leading-[1.2] tracking-tight">
+              Southeast Toyota
+              <br />
+              Finance
+            </p>
+          </div>
           <div className="flex items-center gap-2 shrink-0">
             <div className="flex items-center rounded-full bg-black/35 backdrop-blur-sm p-0.5 text-[10px] font-bold">
               <span className="rounded-full bg-white text-[#222] px-2.5 py-1">EN</span>
@@ -249,8 +266,7 @@ export default function SetfMobileApp({ hotelData }: SetfMobileAppProps) {
             className="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-1 scrollbar-hide [-webkit-overflow-scrolling:touch]"
           >
             {OFFER_TILES.map((tile, index) => {
-              const asset = offerImages[index];
-              const imageUrl = asset?.fields?.file?.url ? `https:${asset.fields.file.url}` : null;
+              const imageUrl = getOfferImageUrl(index);
               const title =
                 'titleKey' in tile
                   ? String(fields[tile.titleKey] || tile.fallbackTitle)
