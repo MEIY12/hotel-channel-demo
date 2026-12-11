@@ -154,9 +154,11 @@ export default function SetfMobileApp({ hotelData }: SetfMobileAppProps) {
         <div className="relative z-10 flex items-center justify-between gap-2 px-4 pt-1 pb-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/setf/setf-logo-fullcolor-2.svg"
+            src="/setf/setf-logo-on-dark.svg"
             alt="Southeast Toyota Finance"
-            className="h-6 w-auto max-w-[140px] brightness-0 invert"
+            width={546}
+            height={122}
+            className="h-[30px] w-auto max-w-[min(168px,46vw)] object-contain object-left"
           />
           <div className="flex items-center gap-2 shrink-0">
             <div className="flex items-center rounded-full bg-black/35 backdrop-blur-sm p-0.5 text-[10px] font-bold">
