@@ -113,7 +113,8 @@ export default function SetfCorporateHome({
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/15 to-transparent" />
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 lg:px-6 flex flex-col min-h-[680px] sm:min-h-[720px] lg:min-h-[760px]">
-          <div className="flex-1 grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-10 pt-8 lg:pt-10 items-start">
+          <div className="flex-1 flex items-center pb-16 sm:pb-20 lg:pb-28 min-h-0">
+            <div className="w-full grid lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-10 items-start">
             <div className="text-white max-w-xl">
               <SetfDrivenHeadline size="lg" onDark className="mb-4" />
               <p
@@ -158,9 +159,10 @@ export default function SetfCorporateHome({
                 </Link>
               </p>
             </div>
+            </div>
           </div>
 
-          <div className="mt-auto pb-8 lg:pb-10 pt-6 border-t border-white/20">
+          <div className="shrink-0 pb-8 lg:pb-10 pt-6 border-t border-white/20">
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-5">
               More to discover at Southeast Toyota Finance
             </h2>
