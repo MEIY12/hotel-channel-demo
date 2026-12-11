@@ -31,7 +31,7 @@ export default function PhoneMockupFrame({ children }: PhoneMockupFrameProps) {
             >
               {/* Scrollable content container */}
               <div
-                className="w-full h-full overflow-y-auto overflow-x-hidden overscroll-contain px-5 pb-8 [-webkit-overflow-scrolling:touch]"
+                className="w-full h-full overflow-y-auto overflow-x-hidden overscroll-contain px-5 pb-2 [-webkit-overflow-scrolling:touch]"
                 style={{ paddingTop: 'max(2.75rem, env(safe-area-inset-top))' }}
               >
                 {children}
