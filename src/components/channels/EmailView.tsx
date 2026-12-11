@@ -3,6 +3,7 @@
 import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
 import Image from 'next/image';
 import Link from 'next/link';
+import SetfDrivenHeadline from '@/components/setf/SetfDrivenHeadline';
 
 interface EmailViewProps {
   hotelData: HotelPropertyEntry;
@@ -43,13 +44,14 @@ export default function EmailView({ hotelData }: EmailViewProps) {
 
         {/* Headline */}
         <div className="px-8 sm:px-12 text-center">
-          <h1
-            className="font-playfair text-[22px] sm:text-[26px] font-bold text-gray-900 leading-snug mb-5"
+          <SetfDrivenHeadline size="email" className="mb-5 text-gray-900" />
+          <p
+            className="text-[15px] text-gray-700 leading-relaxed mb-8"
             data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="heroHeadline"
           >
             {fields.heroHeadline}
-          </h1>
+          </p>
 
           <p
             className="font-playfair text-[15px] text-gray-700 leading-relaxed mb-8"

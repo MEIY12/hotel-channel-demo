@@ -4,6 +4,7 @@ import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
 import Image from 'next/image';
 import Link from 'next/link';
 import { contentfulImageUrl } from '@/lib/contentful-image';
+import SetfDrivenHeadline from '@/components/setf/SetfDrivenHeadline';
 
 interface KioskViewProps {
   hotelData: HotelPropertyEntry;
@@ -76,22 +77,22 @@ export default function KioskView({ hotelData }: KioskViewProps) {
         <div className="flex-1 grid lg:grid-cols-[1fr_min(22rem,34%)] gap-10 lg:gap-14 items-start max-w-7xl">
           <div className="space-y-8 lg:space-y-10 max-w-2xl">
             <header className="space-y-4">
-              <p className="text-[11px] tracking-[0.35em] uppercase text-setf-red">Welcome to</p>
               <p
-                className="font-serif text-4xl lg:text-5xl font-semibold tracking-tight"
+                className="text-[11px] tracking-[0.35em] uppercase text-setf-red"
                 data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="propertyName"
               >
                 {fields.propertyName}
               </p>
+              <SetfDrivenHeadline size="lg" onDark className="text-white max-w-xl" />
               <p
-                className="text-lg lg:text-xl italic leading-relaxed text-setf-red"
+                className="text-base lg:text-lg leading-relaxed text-white/90 max-w-xl"
                 data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="heroHeadline"
               >
                 {fields.heroHeadline}
               </p>
-              <div className="h-1 w-14 rounded-full bg-jabil-sky" aria-hidden />
+              <div className="h-1 w-14 rounded-full bg-setf-red" aria-hidden />
             </header>
 
             <div className="space-y-5">

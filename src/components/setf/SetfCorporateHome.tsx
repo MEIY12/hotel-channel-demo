@@ -3,6 +3,7 @@
 import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
 import Image from 'next/image';
 import Link from 'next/link';
+import SetfDrivenHeadline from '@/components/setf/SetfDrivenHeadline';
 
 const PRIMARY_NAV = ['Account services', 'Offers & programs', 'Tools & resources'];
 
@@ -95,9 +96,7 @@ export default function SetfCorporateHome({
         <div className="max-w-[1200px] mx-auto px-4 lg:px-6 -mt-24 sm:-mt-32 lg:-mt-40 relative z-10 pb-10">
           <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
             <div className="pt-4 lg:pt-8 text-white lg:text-[#222]">
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight mb-4">
-                We&apos;re <em className="text-[#F5A12B] not-italic font-bold">driven</em> to help you.
-              </h1>
+              <SetfDrivenHeadline size="lg" className="mb-4 text-white lg:text-[#222]" />
               <p
                 className="text-base sm:text-lg leading-relaxed max-w-xl text-white/95 lg:text-[#444]"
                 data-contentful-entry-id={entryId}

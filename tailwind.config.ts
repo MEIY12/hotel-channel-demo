@@ -11,6 +11,7 @@ const config: Config = {
       fontFamily: {
         'playfair': ['Playfair Display', 'serif'],
         'inter': ['Inter', 'sans-serif'],
+        'setf-script': ['Caveat', 'cursive'],
       },
       colors: {
         luxury: {

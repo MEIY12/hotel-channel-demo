@@ -4,6 +4,7 @@ import { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
 import Image from 'next/image';
 import Link from 'next/link';
 import SetfCorporateHome from '@/components/setf/SetfCorporateHome';
+import SetfDrivenHeadline from '@/components/setf/SetfDrivenHeadline';
 
 export type JabilLayout = 'page' | 'mobile' | 'email' | 'kiosk';
 
@@ -51,16 +52,27 @@ export default function JabilBrandExperience({
         {heroImageUrl && <Image src={heroImageUrl} alt="" fill className="object-cover" />}
         <div className="absolute inset-0 bg-black/40" />
         <div className="absolute bottom-4 left-4 right-4 text-white">
-          <h1 className="text-lg font-bold leading-snug">
-            We&apos;re <em className="text-[#F5A12B] not-italic">driven</em> to help you.
-          </h1>
-          <p className="text-xs mt-1 opacity-90 line-clamp-2">{fields.heroHeadline}</p>
+          <SetfDrivenHeadline size="sm" onDark className="text-white" />
+          <p
+            className="text-xs mt-2 opacity-90 line-clamp-3"
+            data-contentful-entry-id={hotelData.sys.id}
+            data-contentful-field-id="heroHeadline"
+          >
+            {fields.heroHeadline}
+          </p>
         </div>
       </div>
 
       {isEmail ? (
         <div className="p-4">
-          <p className="text-sm text-gray-700">{fields.heroHeadline}</p>
+          <SetfDrivenHeadline size="md" className="mb-3" />
+          <p
+            className="text-sm text-gray-700"
+            data-contentful-entry-id={hotelData.sys.id}
+            data-contentful-field-id="heroHeadline"
+          >
+            {fields.heroHeadline}
+          </p>
           <Link
             href="https://www.setf.com/"
             className="inline-block mt-4 bg-setf-red text-white px-6 py-3 text-sm font-bold"
