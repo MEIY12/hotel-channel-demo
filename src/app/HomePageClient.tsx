@@ -88,11 +88,13 @@ function HotelChannelsWithPreview({
 function HotelChannels({
   hotelData,
   channel,
+  previewQueryParam,
 }: {
   hotelData: HotelPropertyEntry;
   channel: ChannelType;
+  previewQueryParam: string | null;
 }) {
-  if (!isContentfulPreviewEnabled()) {
+  if (!isContentfulPreviewEnabled(previewQueryParam)) {
     const entry = resolveHotelPropertyEntry(hotelData);
     return <HotelChannelsInner entry={entry} channel={channel} />;
   }
@@ -113,6 +115,7 @@ function HotelPageContent({
   const searchParams = useSearchParams();
   const channel = (searchParams.get('channel') || 'luxury') as ChannelType;
   const entryId = getEntryIdFromSearchParams(searchParams);
+  const previewQueryParam = searchParams.get('preview');
 
   useEffect(() => {
     if ((entryId || '') === (initialEntryId || '')) {
@@ -149,7 +152,7 @@ function HotelPageContent({
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading Jabil content...</p>
+          <p className="mt-4 text-gray-600">Loading SETF content...</p>
         </div>
       </div>
     );
@@ -171,7 +174,13 @@ function HotelPageContent({
     );
   }
 
-  return <HotelChannels hotelData={hotelData} channel={channel} />;
+  return (
+    <HotelChannels
+      hotelData={hotelData}
+      channel={channel}
+      previewQueryParam={previewQueryParam}
+    />
+  );
 }
 
 export default function HomePageClient({

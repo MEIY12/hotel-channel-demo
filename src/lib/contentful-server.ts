@@ -1,4 +1,8 @@
 import { createClient, type Entry, type EntrySkeletonType } from 'contentful';
+import {
+  DEFAULT_HOTEL_PROPERTY_ENTRY_ID,
+  shouldUseContentfulPreviewApi,
+} from '@/lib/contentful-config';
 import { resolveHotelPropertyEntry } from '@/lib/jabil-content-copy';
 import type { HotelPropertyEntry, HotelPropertyFields } from '@/types/contentful';
 
@@ -11,31 +15,40 @@ function toHotelPropertyEntry(entry: Entry<HotelPropertySkeleton>): HotelPropert
   return resolveHotelPropertyEntry(entry as unknown as HotelPropertyEntry);
 }
 
-const isPreview = process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW === 'true';
+const previewApi = shouldUseContentfulPreviewApi();
 
 const contentfulClient = createClient({
   space: process.env.NEXT_PUBLIC_CONTENTFUL_SPACE_ID!,
-  accessToken: isPreview
+  accessToken: previewApi
     ? process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW_TOKEN!
     : process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN!,
   environment: process.env.NEXT_PUBLIC_CONTENTFUL_ENVIRONMENT || 'master',
-  host: isPreview ? 'preview.contentful.com' : 'cdn.contentful.com',
+  host: previewApi ? 'preview.contentful.com' : 'cdn.contentful.com',
 });
+
+async function fetchHotelEntryById(entryId: string): Promise<HotelPropertyEntry | null> {
+  const entry = await contentfulClient.getEntry<HotelPropertySkeleton>(entryId);
+  const ctId = entry.sys.contentType.sys.id;
+  if (ctId !== 'hotelProperty') {
+    console.warn(
+      `getHotelProperty: entry ${entryId} is content type "${ctId}", expected "hotelProperty"`
+    );
+    return null;
+  }
+  return toHotelPropertyEntry(entry);
+}
 
 export async function getHotelProperty(
   entryId?: string
 ): Promise<HotelPropertyEntry | null> {
   try {
     if (entryId) {
-      const entry = await contentfulClient.getEntry<HotelPropertySkeleton>(entryId);
-      const ctId = entry.sys.contentType.sys.id;
-      if (ctId !== 'hotelProperty') {
-        console.warn(
-          `getHotelProperty: entry ${entryId} is content type "${ctId}", expected "hotelProperty"`
-        );
-        return null;
-      }
-      return toHotelPropertyEntry(entry);
+      return await fetchHotelEntryById(entryId);
+    }
+
+    const pinned = await fetchHotelEntryById(DEFAULT_HOTEL_PROPERTY_ENTRY_ID);
+    if (pinned) {
+      return pinned;
     }
 
     const defaultEntries = await contentfulClient.getEntries<HotelPropertySkeleton>({

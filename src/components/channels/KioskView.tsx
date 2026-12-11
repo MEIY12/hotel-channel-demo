@@ -76,7 +76,7 @@ export default function KioskView({ hotelData }: KioskViewProps) {
         <div className="flex-1 grid lg:grid-cols-[1fr_min(22rem,34%)] gap-10 lg:gap-14 items-start max-w-7xl">
           <div className="space-y-8 lg:space-y-10 max-w-2xl">
             <header className="space-y-4">
-              <p className="text-[11px] tracking-[0.35em] uppercase text-jabil-sky">Welcome to</p>
+              <p className="text-[11px] tracking-[0.35em] uppercase text-setf-red">Welcome to</p>
               <p
                 className="font-serif text-4xl lg:text-5xl font-semibold tracking-tight"
                 data-contentful-entry-id={hotelData.sys.id}
@@ -85,7 +85,7 @@ export default function KioskView({ hotelData }: KioskViewProps) {
                 {fields.propertyName}
               </p>
               <p
-                className="text-lg lg:text-xl italic leading-relaxed text-jabil-sky"
+                className="text-lg lg:text-xl italic leading-relaxed text-setf-red"
                 data-contentful-entry-id={hotelData.sys.id}
                 data-contentful-field-id="heroHeadline"
               >
@@ -122,15 +122,15 @@ export default function KioskView({ hotelData }: KioskViewProps) {
             <div className="pt-2 space-y-4">
               <div className="flex flex-wrap gap-4">
                 <Link
-                  href="https://www.jabil.com/"
+                  href="https://www.setf.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-w-[10rem] items-center justify-center bg-jabil-blue px-8 py-3.5 text-sm font-bold tracking-[0.12em] text-white transition-colors hover:bg-jabil-blue-dark"
+                  className="inline-flex min-w-[10rem] items-center justify-center bg-setf-red px-8 py-3.5 text-sm font-bold tracking-[0.12em] text-white transition-colors hover:bg-setf-red-dark"
                 >
                   LEARN MORE
                 </Link>
                 <Link
-                  href="https://www.jabil.com/about-us/locations.html"
+                  href="https://www.setf.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-w-[10rem] items-center justify-center border border-white/50 px-8 py-3.5 text-sm font-bold tracking-[0.12em] text-white transition-colors hover:border-white hover:bg-white/5"
@@ -145,9 +145,9 @@ export default function KioskView({ hotelData }: KioskViewProps) {
           </div>
 
           <aside
-            className="lg:mt-6 rounded-sm border border-white/10 bg-white/[0.07] backdrop-blur-xl backdrop-saturate-150 p-8 lg:p-9 shadow-[0_12px_48px_rgba(0,0,0,0.35),inset_0_1px_0_0_rgba(255,255,255,0.1)] border-l-4 border-l-jabil-sky"
+            className="lg:mt-6 rounded-sm border border-white/10 bg-white/[0.07] backdrop-blur-xl backdrop-saturate-150 p-8 lg:p-9 shadow-[0_12px_48px_rgba(0,0,0,0.35),inset_0_1px_0_0_rgba(255,255,255,0.1)] border-l-4 border-l-setf-red"
           >
-            <p className="text-[10px] font-semibold tracking-[0.28em] uppercase text-jabil-sky mb-4">
+            <p className="text-[10px] font-semibold tracking-[0.28em] uppercase text-setf-red mb-4">
               Innovation spotlight
             </p>
             <h3 className="font-serif text-2xl text-white mb-5">Signature experience</h3>
@@ -158,7 +158,7 @@ export default function KioskView({ hotelData }: KioskViewProps) {
             >
               {fields.signatureExperience}
             </p>
-            <p className="mt-6 text-sm text-white/90 underline underline-offset-4 decoration-jabil-sky/80">
+            <p className="mt-6 text-sm text-white/90 underline underline-offset-4 decoration-setf-red/80">
               Tap to explore solutions
             </p>
           </aside>

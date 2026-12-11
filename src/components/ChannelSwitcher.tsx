@@ -8,19 +8,19 @@ const channels: ChannelConfig[] = [
   {
     id: 'luxury',
     name: 'Corporate Brand',
-    description: 'Jabil.com experience',
+    description: 'setf.com experience',
     icon: '🏭',
   },
   {
     id: 'ota',
-    name: 'Employee Intranet',
-    description: 'Employee intranet (The Hub)',
+    name: 'Customer Portal',
+    description: 'SETF Help & support center',
     icon: '🌐',
   },
   {
     id: 'mobile',
     name: 'Mobile App',
-    description: 'Jabil.com experience',
+    description: 'setf.com mobile experience',
     icon: '📱',
   },
   {

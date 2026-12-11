@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
 
   if (!entry) {
     return NextResponse.json(
-      { error: entryId ? `No brand entry for id "${entryId}"` : 'No Jabil content entry found' },
+      { error: entryId ? `No brand entry for id "${entryId}"` : 'No SETF content entry found' },
       { status: 404 }
     );
   }

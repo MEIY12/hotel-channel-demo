@@ -9,11 +9,11 @@ interface EmailViewProps {
 }
 
 const SOCIAL_LINKS = [
-  { label: 'Facebook', href: 'https://www.jabil.com/', icon: 'f' },
-  { label: 'Instagram', href: 'https://www.jabil.com/', icon: '◎' },
-  { label: 'Twitter', href: 'https://www.jabil.com/', icon: '𝕏' },
-  { label: 'LinkedIn', href: 'https://www.jabil.com/', icon: 'in' },
-  { label: 'WhatsApp', href: 'https://www.jabil.com/', icon: '✆' },
+  { label: 'Facebook', href: 'https://www.setf.com/', icon: 'f' },
+  { label: 'Instagram', href: 'https://www.setf.com/', icon: '◎' },
+  { label: 'Twitter', href: 'https://www.setf.com/', icon: '𝕏' },
+  { label: 'LinkedIn', href: 'https://www.setf.com/', icon: 'in' },
+  { label: 'WhatsApp', href: 'https://www.setf.com/', icon: '✆' },
 ];
 
 export default function EmailView({ hotelData }: EmailViewProps) {
@@ -35,7 +35,7 @@ export default function EmailView({ hotelData }: EmailViewProps) {
             data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="propertyName"
           >
-            <span className="text-[10px] font-bold tracking-widest text-jabil-navy uppercase leading-tight">
+            <span className="text-[10px] font-bold tracking-widest text-setf-black uppercase leading-tight">
               {fields.propertyName}
             </span>
           </div>
@@ -84,10 +84,10 @@ export default function EmailView({ hotelData }: EmailViewProps) {
         {/* CTA */}
         <div className="px-8 sm:px-12 pb-10 flex justify-center">
           <Link
-            href="https://www.jabil.com/"
+            href="https://www.setf.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-[#1e2a3b] hover:bg-jabil-navy text-white text-sm font-medium px-10 py-3.5 min-w-[200px] text-center transition-colors"
+            className="inline-block bg-[#1e2a3b] hover:bg-setf-black text-white text-sm font-medium px-10 py-3.5 min-w-[200px] text-center transition-colors"
             data-contentful-entry-id={hotelData.sys.id}
             data-contentful-field-id="roomType"
           >
@@ -104,7 +104,7 @@ export default function EmailView({ hotelData }: EmailViewProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.label}
-              className="w-9 h-9 rounded-full bg-[#b0b8c4] text-white text-xs font-semibold flex items-center justify-center hover:bg-jabil-blue transition-colors"
+              className="w-9 h-9 rounded-full bg-[#b0b8c4] text-white text-xs font-semibold flex items-center justify-center hover:bg-setf-red transition-colors"
             >
               {social.icon}
             </Link>

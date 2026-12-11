@@ -5,9 +5,9 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Jabil Omni-Channel Demo | Contentful',
+  title: 'SETF Omni-Channel Demo | Contentful',
   description:
-    'One Jabil content source powering corporate web, employee intranet, mobile, email, and digital signage experiences.',
+    'One SETF content source powering setf.com, customer portal, mobile, email, and digital signage experiences.',
   // Prevent search engines from indexing this demo site
   robots: {
     index: false,

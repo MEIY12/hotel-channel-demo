@@ -1,16 +1,20 @@
 'use client';
 
 import { ContentfulLivePreview } from '@contentful/live-preview';
+import { isLivePreviewActive } from '@/lib/contentful-config';
 
 let initialized = false;
 
-export function isContentfulPreviewEnabled(): boolean {
-  return process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW === 'true';
+export function isContentfulPreviewEnabled(previewQueryParam?: string | null): boolean {
+  return isLivePreviewActive(previewQueryParam);
 }
 
 /** Must run before any `useContentfulLiveUpdates` hook (including on first paint after refresh). */
 export function initContentfulPreview(): void {
-  if (initialized || typeof window === 'undefined' || !isContentfulPreviewEnabled()) {
+  if (initialized || typeof window === 'undefined') {
+    return;
+  }
+  if (!isLivePreviewActive(null)) {
     return;
   }
   ContentfulLivePreview.init({
